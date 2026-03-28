@@ -1,0 +1,43 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: NOTIFICATION-SERVICE
+
+  zipkin:
+    base-url: http://localhost:9411
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-group   # DIFFERENT GROUP
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.job_portal.notification_service.dto.JobAppliedEvent
+        spring.json.use.type.headers: false   # MUST
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: nikhil20092003@gmail.com
+    password: "hkocesqtyaizpsey"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

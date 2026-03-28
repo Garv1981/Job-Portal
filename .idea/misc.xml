@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/auth-service/pom.xml" />
+        <option value="$PROJECT_DIR$/user-service/pom.xml" />
+        <option value="$PROJECT_DIR$/discovery-server/pom.xml" />
+        <option value="$PROJECT_DIR$/../rohit-service/job-service/pom.xml" />
+        <option value="$USER_HOME$/Downloads/application-service4/application-service/pom.xml" />
+        <option value="$USER_HOME$/Downloads/resume-service/resume-service/pom.xml" />
+        <option value="$PROJECT_DIR$/application-service/pom.xml" />
+        <option value="$PROJECT_DIR$/resume-service/pom.xml" />
+        <option value="$PROJECT_DIR$/job-service/pom.xml" />
+        <option value="$USER_HOME$/Downloads/retail-ordering-system/retail-ordering-system/pom.xml" />
+        <option value="$USER_HOME$/Downloads/search-service/search-service/pom.xml" />
+        <option value="$USER_HOME$/Downloads/notification-service4/notification-service/pom.xml" />
+        <option value="$USER_HOME$/Downloads/analytics-service4/analytics-service/pom.xml" />
+        <option value="$PROJECT_DIR$/notification-service/pom.xml" />
+        <option value="$PROJECT_DIR$/search-service/pom.xml" />
+      </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$USER_HOME$/Downloads/application-service4/application-service/pom.xml" />
+        <option value="$USER_HOME$/Downloads/retail-ordering-system/retail-ordering-system/pom.xml" />
+      </set>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_17" project-jdk-name="ms-17" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

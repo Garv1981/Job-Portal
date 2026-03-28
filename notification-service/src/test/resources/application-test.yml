@@ -1,0 +1,22 @@
+spring:
+  mail:
+    host: localhost
+    port: 3025
+    username: test@test.com
+    password: test
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: test-group
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+management:
+  tracing:
+    sampling:
+      probability: 0.0

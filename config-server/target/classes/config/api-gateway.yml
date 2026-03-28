@@ -1,0 +1,256 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+#      default-filters:
+#        - JwtGlobalFilter
+
+      server:
+        webflux:
+          routes:
+
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/api/auth/**
+
+            - id: job-service
+              uri: lb://JOB-SERVICE
+              predicates:
+                - Path=/api/jobs/**
+
+            - id: application-service
+              uri: lb://APPLICATION-SERVICE
+              predicates:
+                - Path=/api/applications/**
+
+            - id: user-service
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/api/users/**
+
+            - id: resume-service
+              uri: lb://RESUME-SERVICE
+              predicates:
+                - Path=/api/resumes/**
+
+            - id: search-service
+              uri: lb://SEARCH-SERVICE
+              predicates:
+                - Path=/api/search/**
+
+            - id: notification-service
+              uri: lb://NOTIFICATION-SERVICE
+              predicates:
+                - Path=/api/notifications/**
+
+
+
+
+            # 👇 ADD THIS FOR SWAGGER
+            - id: job-service-swagger
+              uri: lb://JOB-SERVICE
+              predicates:
+                - Path=/job-service/v3/api-docs
+              filters:
+                - RewritePath=/job-service/(?<segment>.*), /${segment}
+
+            - id: auth-service-swagger
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/auth-service/v3/api-docs
+              filters:
+                - RewritePath=/auth-service/(?<segment>.*), /${segment}
+
+            - id: resume-service-swagger
+              uri: lb://RESUME-SERVICE
+              predicates:
+                - Path=/resume-service/v3/api-docs
+              filters:
+                - RewritePath=/resume-service/(?<segment>.*), /${segment}
+
+            - id: search-service-swagger
+              uri: lb://SEARCH-SERVICE
+              predicates:
+                - Path=/search-service/v3/api-docs
+              filters:
+                - RewritePath=/search-service/(?<segment>.*), /${segment}
+
+            - id: application-service-swagger
+              uri: lb://APPLICATION-SERVICE
+              predicates:
+                - Path=/application-service/v3/api-docs
+              filters:
+                - RewritePath=/application-service/(?<segment>.*), /${segment}
+
+            - id: user-service-swagger
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/user-service/v3/api-docs
+              filters:
+                - RewritePath=/user-service/(?<segment>.*), /${segment}
+
+
+
+            - id: notification-service-swagger
+              uri: lb://NOTIFICATION-SERVICE
+              predicates:
+                - Path=/notification-service/v3/api-docs
+              filters:
+                - RewritePath=/notification-service/(?<segment>.*), /${segment}
+
+
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name},%X{traceId},%X{spanId}]"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+jwt:
+  secret: mysecretkeymysecretkeymysecretkey
+
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: job-service
+        url: /job-service/v3/api-docs
+
+      - name: auth-service
+        url: /auth-service/v3/api-docs
+
+      - name: search-service
+        url: /search-service/v3/api-docs
+
+      - name: user-service
+        url: /user-service/v3/api-docs
+
+      - name: application-service
+        url: /application-service/v3/api-docs
+
+      - name: resume-service
+        url: /resume-service/v3/api-docs
+
+
+
+      - name: notification-service
+        url: /notification-service/v3/api-docs
+
+#      - name: search-service
+#        url: /search-service/v3/api-docs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#server:
+#  port: 8080
+#
+#spring:
+#  application:
+#    name: api-gateway
+#
+#  cloud:
+#    gateway:
+#      server:
+#        webflux:
+#          routes:
+#
+#            - id: auth-service
+#              uri: lb://AUTH-SERVICE
+#              predicates:
+#                - Path=/api/auth/**
+#
+#            - id: job-service
+#              uri: lb://JOB-SERVICE
+#              predicates:
+#                - Path=/api/jobs/**
+#
+#            - id: application-service
+#              uri: lb://APPLICATION-SERVICE
+#              predicates:
+#                - Path=/api/applications/**
+#
+#            - id: user-service
+#              uri: lb://USER-SERVICE
+#              predicates:
+#                - Path=/api/users/**
+#              filters:
+#                - JwtGatewayFilter
+#
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka
+
+#server:
+#  port: 8080
+#
+#spring:
+#  application:
+#    name: api-gateway
+#
+#  cloud:
+#    gateway:
+#      routes:
+#
+#        - id: auth-service
+#          uri: lb://auth-service
+#          predicates:
+#            - Path=/api/auth/**
+#
+#        - id: job-service
+#          uri: lb://job-service
+#          predicates:
+#            - Path=/api/jobs/**
+#
+#        - id: application-service
+#          uri: lb://application-service
+#          predicates:
+#            - Path=/api/applications/**
+#
+#        - id: user-service
+#          uri: lb://user-service
+#          predicates:
+#            - Path=/api/users/**
+#          filters:
+#            - JwtGatewayFilter
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka
